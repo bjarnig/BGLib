@@ -34,6 +34,10 @@ BGLib.rec("take");                                     // timestamped file on th
 BGLib.recordChannels("piece", 16, 60);                 // one mono file per channel
 BGLib.cdp("blur blur", "~/in.wav", "~/out.wav", "50"); // CDP command, run in Terminal
 
+BGReaper.open("~/Desktop", "sketch");                  // new REAPER project from the SC Mixer template
+BGReaper.play(\nz, \fm);                               // each Ndef on its own track, then BGReaper.db(\nz, -6)
+BGReaper.record; BGReaper.marker(\dense); BGReaper.stop;
+BGReaper.export;                                       // stems and mix beside the project
 BGReaper.db(1, -6);                                    // REAPER track 1 over OSC, port 8000; track 0 is the master
 BGReaper.param(1, 1, 2, 0.6);                          // track, fx, parameter, value 0 to 1
 f = BGReaper.follow(Ndef(\a), 2, 1, 1, 0.6, 0.1);       // quiet a, 0.6; loud a, 0.1; f.free ends it
