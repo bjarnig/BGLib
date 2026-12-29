@@ -29,10 +29,10 @@ BGLFOMovement : UGen {
 	*kr { arg freqFrom=0.1, freqTo=5, duration=5, type=0, focus=0.9, mul=1.0, add=0.0;
 		var out, mod = XLine.kr(freqFrom, freqTo, duration);
 		var shapes = [
-			SinOsc.kr(mod);
-			Saw.kr(mod);
-			LFTri.kr(mod);
-			LFNoise2.kr(mod);
+			SinOsc.kr(mod),
+			Saw.kr(mod),
+			LFTri.kr(mod),
+			LFNoise2.kr(mod)
 		];
 
 		out = SelectXFocus.ar(type, shapes, focus, true);
