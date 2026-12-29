@@ -1,4 +1,4 @@
-EPCPostProcessor {
+BGLimiter {
 
 	classvar lmSynth, lmFunc, activeSynth;
 
