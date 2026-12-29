@@ -23,10 +23,6 @@ Panspat : UGen {
 	}
 }
 
-// TEMP Ljubana
-
-
-
 GritNoise : UGen {
 	*ar { arg rate=10, mul=1.0, add=0.0;
 		var out = DemandEnvGen.ar(
