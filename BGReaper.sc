@@ -24,6 +24,29 @@ BGReaper {
 		this.send("track/%/fx/%/fxparam/%/value".format(track, fx, param), val.asFloat)
 	}
 
+	// plugin parameter moving from quiet to loud with the level of source: a NodeProxy, a Function (graph)
+	// or a Bus. func maps level (0 to 1) to value instead. Returns the Synth, free it to stop
+	*follow {|source, track, fx, param, quiet=0, loud=1, attack=0.1, release=0.5, lo= -40, hi= -6, func, server|
+		var cmd = ("/follow" ++ UniqueID.next).asSymbol, synth, osc, last;
+		func = func ? { |level| level.linlin(0, 1, quiet, loud) };
+		server = server ? Server.default;
+		synth = {
+			var in = case
+				{ source.isKindOf(Function) } { source.value }
+				{ source.isKindOf(Bus) } { InFeedback.ar(source.index, source.numChannels) }
+				{ source.ar; InFeedback.ar(source.bus.index, source.numChannels) };
+			var amp = LagUD.kr(Amplitude.kr(in.asArray, 0.001, 0.2).reduce(\max), attack, release);
+			SendReply.kr(Impulse.kr(30), cmd, amp);
+			0
+		}.play(server, addAction: \addToTail);
+		osc = OSCFunc({ |msg|
+			var val = func.value(msg[3].ampdb.linlin(lo, hi, 0, 1));
+			if(last.isNil or: { (val - last).abs > 0.001 }, { last = val; this.param(track, fx, param, val) })
+		}, cmd, server.addr);
+		synth.onFree { osc.free };
+		^synth
+	}
+
 	*bypass {|track, fx, flag=true|
 		this.send("track/%/fx/%/bypass".format(track, fx), flag.not.binaryValue)
 	}

@@ -36,6 +36,7 @@ BGLib.cdp("blur blur", "~/in.wav", "~/out.wav", "50"); // CDP command, run in Te
 
 BGReaper.db(1, -6);                                    // REAPER track 1 over OSC, port 8000; track 0 is the master
 BGReaper.param(1, 1, 2, 0.6);                          // track, fx, parameter, value 0 to 1
+f = BGReaper.follow(Ndef(\a), 2, 1, 1, 0.6, 0.1);       // quiet a, 0.6; loud a, 0.1; f.free ends it
 
 Dome.load;                                             // VBAP layouts \coined, \inv, \zigzag
 VBAP.ar(16, sig, Dome.at(\coined), azi, ele);
