@@ -1,10 +1,10 @@
 # BGLib
 
-SuperCollider utilities: pseudo-UGens, classes for my pieces, and language-side utilities.
+SuperCollider utilities: pseudo-UGens and language-side utilities.
 
 ## Install
 
-Clone into the Extensions folder and recompile the class library. Some UGens and `Dome` need sc3-plugins.
+Clone into the Extensions folder and recompile the class library. Some UGens and `Dome` need sc3-plugins. `BGLib.interrupt`, `drop`, `disturb`, `hinder`, `cut` and `fspread` need [OF](https://github.com/bjarnig/OF), and `disturb` the Feedback quark.
 
 ```
 cd ~/Library/Application\ Support/SuperCollider/Extensions
@@ -36,8 +36,6 @@ BGLib.cdp("blur blur", "~/in.wav", "~/out.wav", "50"); // CDP command, run in Te
 
 Dome.load;                                             // VBAP layouts \coined, \inv, \zigzag
 VBAP.ar(16, sig, Dome.at(\coined), azi, ele);
-
-Akin.load("~/Works/Archive/textures/dust/dustrain.wav", 10);  // similar sounds from the archive
 ```
 
 Most methods take an optional `server` (default `Server.default`) and an `action` called once the buffers are on the server.

@@ -111,3 +111,10 @@ Aboutir : UGen {
 		^out.madd(mul, add)
 	}
 }
+
+Vblip : UGen {
+	*ar {arg freq = 4000, lpf=800, mul=1.0, add=0.0;
+		var out = RLPF.ar(Blip.ar( LFNoise2.ar([0.1, 0.15]).range(freq, freq*1.1)), lpf);
+		^out.madd(mul, add)
+	}
+}
