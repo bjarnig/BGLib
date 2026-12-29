@@ -34,6 +34,9 @@ BGLib.rec("take");                                     // timestamped file on th
 BGLib.recordChannels("piece", 16, 60);                 // one mono file per channel
 BGLib.cdp("blur blur", "~/in.wav", "~/out.wav", "50"); // CDP command, run in Terminal
 
+BGReaper.db(1, -6);                                    // REAPER track 1 over OSC, port 8000; track 0 is the master
+BGReaper.param(1, 1, 2, 0.6);                          // track, fx, parameter, value 0 to 1
+
 Dome.load;                                             // VBAP layouts \coined, \inv, \zigzag
 VBAP.ar(16, sig, Dome.at(\coined), azi, ele);
 ```
