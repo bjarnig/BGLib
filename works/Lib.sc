@@ -27,6 +27,21 @@ Lib {
 		^dict
 	}
 
+	// one channel of a file as a Buffer; an Array of them for a folder, a glob or a list of paths
+	*loadMono {|path, channel=0, server, action|
+		var read, bufs;
+		server = server ? Server.default;
+		read = { |p| Buffer.readChannel(server, p.standardizePath, channels: [channel]) };
+		bufs = case
+			{ path.isString.not } { path.collect(read) }
+			{ path.endsWith("/") or: { path.includes($*) } } {
+				SoundFile.collect(this.glob(path)).collect { |sf| read.(sf.path) }
+			}
+			{ read.(path) };
+		if(action.notNil, { fork { server.sync; action.value(bufs) } });
+		^bufs
+	}
+
 	// the first `size` frames of each file as a wavetable buffer (2 * size frames)
 	*loadWavetables {|path, size=4096, server, action|
 		var bufs;
@@ -52,6 +67,18 @@ Lib {
 		n = ((server.sampleRate ? 44100) * dur).asInteger;
 		while { data.size < n and: { (v = stream.next).notNil } } { data.addAll(v.asArray) };
 		^Buffer.loadCollection(server, data.keep(n), 1, action)
+	}
+
+	// crossfades a proxy to random values within ranges every lo to hi seconds; returns the Routine
+	*wander {|target, ranges, lo=5, hi=15|
+		^Routine {
+			loop {
+				var args = List.new;
+				ranges.keysValuesDo { |key, range| args.add(key).add(rrand(range[0], range[1])) };
+				target.xset(*args);
+				rrand(lo, hi).wait;
+			}
+		}.play
 	}
 
 	// one MIDIOut per driver and port, created once

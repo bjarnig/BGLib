@@ -18,9 +18,13 @@ Lib.boot(16, 2);                                     // set the usual options an
 
 b = Lib.loadFolderSamples("~/Works/SND/impulses/");  // Array of Buffers, a folder or a glob
 d = Lib.loadFolderDict("~/Works/SND/impulses/");     // d[\clicka]
+c = Lib.loadMono("~/Works/SND/impulses/", 0);        // one channel, from a file, folder or list
 w = Lib.loadWavetables("~/Works/SND/waves/", 4096);  // wavetable buffers for Osc / VOsc
 g = Lib.grainWindow(0.1, 0.01);                      // Env([0,1,0], [atk, rel], [8,-4]) as a Buffer
 p = Lib.patternToBuffer(Pbrown(-0.8, 0.8, 0.1), 2);  // pattern values as raw samples
+
+// drift the parameters of a proxy at random, every 10 to 25 seconds; r.stop ends it
+r = Lib.wander(Ndef(\fbx), (feedback: [1.0001, 1.001], delay: [0.02, 0.05]), 10, 25);
 
 m = Lib.midiOut;                                     // IAC "BG.Virtual", created once
 Lib.ccMap(Ndef(\x), \freq, 21, 20, 2000, \exp);      // CC 21 onto a parameter
